@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
 
+// Check the backend on every request. Without this, `next build` prerenders the route,
+// calls the backend at build time and serves that frozen snapshot in production.
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const backendUrl = process.env.BACKEND_URL || 'http://localhost:3001';
