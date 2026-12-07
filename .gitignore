@@ -22,3 +22,6 @@ test-results/
 
 # Local data
 data
+
+# Claude Code worktrees (full repo copies)
+.claude/worktrees/

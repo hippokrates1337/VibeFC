@@ -36,6 +36,15 @@ jobs:
       - name: Unit tests frontend
         run: npx jest --ci --coverage=false
 
+      # Catches what typecheck and Jest miss: route config, server/client boundaries,
+      # prerender errors. The Supabase values are placeholders; nothing is called at build time.
+      - name: Production build frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-build-placeholder
+          NEXT_TELEMETRY_DISABLED: 1
+
       - name: Unit tests backend
         run: npm test -w backend -- --ci
 

@@ -64,7 +64,13 @@ const config = {
     "/backend/src/",
     // packages/forecast-engine has its own config (run it with `npm run test:engine`).
     "/packages/",
+    // Claude Code worktrees are full copies of the repo; never collect their tests.
+    "/\\.claude/",
   ],
+
+  // Worktree copies under .claude/ also contain package.json files (e.g. a second
+  // @vibefc/forecast-engine), which makes the module map ambiguous and fails every suite.
+  modulePathIgnorePatterns: ["<rootDir>/.claude/"],
 
   // A list of paths to modules that run some code to configure or set up the testing environment
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
